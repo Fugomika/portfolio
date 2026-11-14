@@ -500,31 +500,66 @@ footer {
   }
 }
 
-/* Sans: bones sliding across, like the battle box */
-@keyframes bone-ltr {
+/* Rain: drops fall on a slant; the 10deg tilt on each drop matches this slope */
+@keyframes rain-fall {
   from {
-    transform: translateX(-60px);
+    translate: 0 -10vh;
   }
   to {
-    transform: translateX(calc(100vw + 60px));
+    translate: -20vh 115vh;
   }
 }
-@keyframes bone-rtl {
-  from {
-    transform: translateX(calc(100vw + 60px));
-  }
-  to {
-    transform: translateX(-60px);
-  }
-}
-/* A quick row of small bones that dashes across, then waits */
-@keyframes bone-wave {
+@keyframes rain-splash {
   0% {
-    transform: translateX(-40vw);
+    opacity: 0;
+    transform: scaleX(0.3);
   }
-  30%,
+  10% {
+    opacity: 0.5;
+  }
+  40%,
   100% {
-    transform: translateX(110vw);
+    opacity: 0;
+    transform: translateY(-4px) scaleX(1.8);
+  }
+}
+/* A tumbling bone: falls in the first fifth of the cycle, then waits off-screen */
+@keyframes bone-fall {
+  0% {
+    translate: 0 -10vh;
+    rotate: 10deg;
+  }
+  20%,
+  100% {
+    translate: -20vh 115vh;
+    rotate: 250deg;
+  }
+}
+.sans-eye {
+  opacity: 0;
+  background: #59d8ff;
+  box-shadow: 0 0 10px 3px #59d8ff;
+  animation: eye-flare 16s steps(1) 6s infinite;
+}
+@keyframes eye-flare {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  84%,
+  90% {
+    opacity: 1;
+    background: #59d8ff;
+    box-shadow: 0 0 10px 3px #59d8ff;
+  }
+  87%,
+  93% {
+    opacity: 1;
+    background: #ffe14a;
+    box-shadow: 0 0 10px 3px #ffe14a;
+  }
+  96% {
+    opacity: 0;
   }
 }
 
@@ -534,33 +569,6 @@ footer {
   }
   to {
     transform: translateY(-110vh);
-  }
-}
-
-.glitch-bar {
-  top: 0;
-  opacity: 0;
-  animation-name: glitch-sweep;
-  animation-timing-function: steps(24);
-  animation-iteration-count: infinite;
-}
-@keyframes glitch-sweep {
-  0%,
-  70% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  71% {
-    opacity: 0.18;
-  }
-  85% {
-    opacity: 0.1;
-    transform: translateY(100vh);
-  }
-  86%,
-  100% {
-    opacity: 0;
-    transform: translateY(100vh);
   }
 }
 

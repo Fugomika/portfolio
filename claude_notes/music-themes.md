@@ -5,7 +5,7 @@
   record" di `how-this-portfolio-works.md`. Tekan **▶ START** di tengah label → lagu main,
   seluruh web ganti palet + efek latar. Tekan lagi → pause, tema balik normal.
 - **Nggak ada daftar lagu.** Urutannya tetap, muter terus:
-  **Space Day → Iwatodai Dorm -Reload- → Song That Plays When Somebody Verses Sans → Space Day**.
+  **Space Day → Iwatodai Dorm -Reload- → It's Raining Somewhere Else → Space Day**.
   ‹ / › di samping piringan buat lompat; lagu selesai → otomatis lanjut ke berikutnya.
 - **Pill "now playing"** (`now-playing-pill.tsx`): pas lagu main dan piringannya udah
   ke-scroll lewat, muncul pill kecil di kiri bawah (piringan mini muter + judul + ❚❚).
@@ -22,10 +22,9 @@
 |---|---|---|---|---|
 | Space Day | `Space Day.mp3` | `Terraria.jpeg` | biru-ungu gelap | bintang, bintang jatuh, **pulau melayang**, **wyvern** |
 | Iwatodai Dorm -Reload- | `Iwatodai Dorm.mp3` | `Persona.jpeg` | biru & putih | partikel cahaya naik (5–9px) |
-| Song That Plays When Somebody Verses Sans | `Song That Plays When Somebody Verses Sans.mp3` | `Undertale.png` | hitam & putih | **tulang-tulang** lewat + garis glitch |
+| It's Raining Somewhere Else | `It's Raining Somewhere Else.mp3` | `Undertale.jpeg` | biru-abu gelap + amber | **hujan** miring, cipratan, tulang jatuh, mata Sans |
 
-Judul & credit diambil dari metadata MP3: Iwatodai itu versi **Reload**, lagu Sans itu
-"Pacifist Sans Fight" dari OST 10th Anniversary (bukan Megalovania). YouTube sudah nggak
+Judul & credit diambil dari metadata MP3: Iwatodai itu versi **Reload**. YouTube sudah nggak
 dipakai sama sekali — mesin YouTube-nya dihapus biar kodenya ramping.
 
 ### Kenapa file-nya bisa tetap di root repo (nggak dipindah ke `public/`)
@@ -63,7 +62,7 @@ Tiga hal yang dulu "loncat" sekarang memudar bareng:
   `setTimeout`, bukan `requestAnimationFrame`, supaya tetap selesai walau tab-nya di
   background (rAF berhenti di tab yang nggak kelihatan → lagunya nggak jadi ke-pause).
 - **Efek latar**: layer efek di-*key* per jenis efek di dalam `AnimatePresence`, jadi
-  bintang memudar keluar sambil partikel/tulang memudar masuk (1,4 dtk).
+  bintang memudar keluar sambil partikel/hujan memudar masuk (1,4 dtk).
 
 ### Pulau melayang & wyvern (Space Day)
 - **Pulau**: SVG piksel (rumput, tanah, batu yang makin runcing ke bawah, pohon, rumah
@@ -71,19 +70,35 @@ Tiga hal yang dulu "loncat" sekarang memudar bareng:
   kolom konten 1024px biar nggak nutupin teks (layar ≥1280px, `xl:`). Di HP/tablet
   nggak ada margin, jadi ada **satu pulau sendiri** agak ke tengah (`left: 56%`) — dia
   diam di layar sementara halaman di-scroll, jadi kadang ngintip di antara section.
-- **Wyvern**: 12 potongan (kepala, badan, badan berkaki, ekor) yang semuanya jalan di
-  **satu jalur bergelombang yang sama** pakai CSS `offset-path`, tiap potongan telat 0,12
-  detik dari yang di depannya — jadi badannya ngikutin kepala kayak ular beneran.
-  `offset-rotate: auto` bikin tiap potongan miring sesuai arah jalurnya. Jalurnya ~3.600px
-  dan terbang 70% dari 28 dtk (~185px/dtk), jadi 0,12 dtk ≈ 22px antar potongan (potongannya
-  32px, jadi sedikit numpuk). Warnanya tetap (putih-ungu kayak di Terraria), bukan ikut palet.
-  Tiap potongan punya garis gelap di sisi belakang, biar keliatan beruas, bukan pipa putih.
+- **Danau langit**: pulau kanan (`lake: true` di `ISLANDS`) punya cekungan air yang
+  dipotong ke rumput dan tanah, dengan air terjun kecil yang tumpah dari tepi kanannya.
+- **Wyvern**: 16 potongan (kepala, badan, badan berkaki, badan tipis, ekor) yang semuanya
+  jalan di **satu jalur bergelombang yang sama** pakai CSS `offset-path`, tiap potongan telat
+  0,12 detik dari yang di depannya — jadi badannya ngikutin kepala kayak ular beneran.
+  `offset-rotate: auto` bikin tiap potongan miring sesuai arah jalurnya. 0,12 dtk ≈ 24px antar
+  potongan (potongannya 32px, jadi sedikit numpuk dan nggak bolong di tikungan).
+- **Bentuk wyvern**: naga timur yang panjang dan ramping kayak di Terraria — putih dengan
+  bayangan biru pucat di perut, sirip punggung biru di tiap ruas, kepala bermoncong dengan
+  tanduk, kumis, jenggot dan mulut bergigi, dua pasang kaki bercakar, lalu tiga ruas `thin`
+  yang mengecil sebelum sirip ekor. Pita badannya digambar **dari tepi ke tepi tanpa garis
+  ujung**, jadi ruas yang numpuk kebaca sebagai satu badan panjang, bukan ulat beruas.
+  Tiap sprite cuma daftar kotak `[x, y, w, h, warna]` di `SPRITES` (`music-fx.tsx`) — ubah
+  angkanya kalau mau ngedit pikselnya.
 
-### Tulang Sans
-`<Bone>` = SVG piksel (dua kenop di tiap ujung + batang). 12 tulang dengan tinggi acak
-(PRNG ber-seed), sebagian nongol dari bawah, sebagian gantung dari atas, jalan ke kiri
-atau ke kanan kayak di kotak battle Undertale. Tiap ±9 detik ada satu baris tulang pendek
-yang lari cepat di lantai. Opacity 0,5 biar teks putih di atasnya tetap kebaca.
+### Hujan malam (It's Raining Somewhere Else)
+Gantiin tema Sans yang lama (tulang + garis glitch, hitam-putih). Semuanya di `Rain()`:
+- **Palet**: biru-abu gelap, aksen **amber** kayak cahaya lampu, warna kedua **cyan**.
+- **Hujan**: 130 garis tipis, dua "kedalaman" — yang dekat lebih panjang, terang dan cepat;
+  yang jauh pendek, redup dan lambat. Jatuhnya miring: keyframe `rain-fall` geser
+  `-20vh` ke kiri sambil turun `115vh`, dan tiap garis dimiringin `10deg` biar searah.
+  Posisi awalnya sampai 125% lebar layar, soalnya hujannya hanyut ke kiri.
+- **Cipratan**: 16 garis 2px di tepi bawah yang melebar lalu hilang (`rain-splash`).
+- **Jejak Sans**: (1) tiga **tulang** yang sesekali jatuh berputar bareng hujan
+  (`bone-fall`: jatuh di 20% awal siklus, sisanya nunggu di luar layar); (2) satu **mata**
+  kecil di kanan bawah yang tiap 16 detik nyala cyan → kuning → cyan → kuning lalu padam
+  (`.sans-eye`). Kecil dan jarang, jadi nggak ganggu orang yang sensitif kedipan.
+- File lama (`Song That Plays When Somebody Verses Sans.mp3` dan `Undertale.png`) sudah
+  dihapus dari repo; cover-nya sekarang `Undertale.jpeg`.
 
 ### Kontrol OS
 Media Session API: tombol media di keyboard (play/pause/next/prev) jalan, dan judul + cover

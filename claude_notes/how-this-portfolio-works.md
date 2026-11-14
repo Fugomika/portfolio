@@ -104,7 +104,7 @@ The hero's right column is a record player (it replaced the old pixel robot).
   pauses and brings your normal theme back. The button sits *above* the spinning label
   and doesn't rotate itself, so START stays readable.
 - **‹ / ›** beside the record step through the fixed album:
-  Space Day → Iwatodai Dorm -Reload- → Sans → Space Day. When a song ends, the next starts.
+  Space Day → Iwatodai Dorm -Reload- → It's Raining Somewhere Else → Space Day. When a song ends, the next starts.
 - **Spin**: grooves + label share one `vinyl-spin` keyframe. Pausing sets
   `animation-play-state: paused`, so the record stops where it is instead of snapping back.
   A `conic-gradient` sheen sits on top and does *not* rotate — that's what makes the
