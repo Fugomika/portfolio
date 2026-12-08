@@ -417,6 +417,182 @@ footer {
   padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
 }
 
+/* --- Dungeon door (bottom-right corner) --- */
+/* An arched doorway: a stack of slabs gives the frame its thickness (flat
+   side faces can't follow the curve), and a leaf hinged on the left edge
+   covers a dark, torch-lit void. dungeon-door.tsx rotates .door toward the
+   cursor. The door keeps its own dark colours in every theme. */
+.door-link {
+  --dw: 2.5rem;
+  --dh: 3.75rem;
+  --dd: 0.6rem;
+  --arch: calc(var(--dw) / 2);
+  perspective: 420px;
+}
+@media (min-width: 640px) {
+  .door-link {
+    --dw: 3.5rem;
+    --dh: 5.25rem;
+    --dd: 0.8rem;
+  }
+}
+.door {
+  position: relative;
+  display: block;
+  width: var(--dw);
+  height: var(--dh);
+  transform-style: preserve-3d;
+}
+.door-frame,
+.door-slab,
+.door-leaf {
+  position: absolute;
+  display: block;
+  border-radius: var(--arch) var(--arch) 0 0;
+}
+.door-slab {
+  inset: 0;
+  background: #24212b;
+  transform: translateZ(calc(var(--dd) * (var(--i) / 6 - 0.5)));
+}
+.door-frame {
+  inset: 0;
+  overflow: hidden;
+  border: 3px solid var(--line);
+  background: radial-gradient(ellipse at 50% 110%, #15111c, #030205 70%);
+  transform: translateZ(calc(var(--dd) / 2));
+}
+.door-torch {
+  position: absolute;
+  top: 52%;
+  width: calc(var(--dw) * 0.07);
+  height: calc(var(--dw) * 0.24);
+  background: #5a3d26;
+}
+/* Both sit right of centre-left: the open leaf hides the left third */
+.door-torch-left {
+  left: 42%;
+}
+.door-torch-right {
+  right: 14%;
+}
+/* Flame */
+.door-torch::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: calc(var(--dw) * 0.15);
+  height: calc(var(--dw) * 0.2);
+  border-radius: 50% 50% 35% 35%;
+  background: radial-gradient(circle at 50% 72%, #fff0a8 0 28%, #ff8a1f 32% 100%);
+  transform-origin: 50% 100%;
+  transform: translateX(-50%);
+  animation: torch-flame 480ms steps(3) infinite alternate paused;
+}
+/* Glow on the surrounding dark */
+.door-torch::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: calc(var(--dw) * 0.95);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(255 140 40 / 0.5), transparent 65%);
+  transform: translate(-50%, 42%);
+  animation: torch-glow 700ms steps(4) infinite alternate paused;
+}
+.door-torch-right::before,
+.door-torch-right::after {
+  animation-delay: -260ms;
+}
+.door-leaf {
+  inset: 3px;
+  border: 2px solid #120e0b;
+  border-radius: calc(var(--arch) - 3px) calc(var(--arch) - 3px) 0 0;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0 30%,
+      #17141a 30% 36%,
+      transparent 36% 72%,
+      #17141a 72% 78%,
+      transparent 78%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(33.33% - 2px),
+      #22150d calc(33.33% - 2px) 33.33%
+    ),
+    #3f2a1c;
+  transform-origin: left center;
+  transform: translateZ(calc(var(--dd) / 2 + 1px)) rotateY(var(--door-open, 0deg));
+  transition: transform 320ms steps(8);
+}
+/* Knob */
+.door-leaf::after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 54%;
+  width: 5px;
+  height: 5px;
+  background: #c9a14a;
+}
+.door-link:hover,
+.door-link:focus-visible {
+  --door-open: -72deg;
+}
+.door-link:hover .door-torch::before,
+.door-link:hover .door-torch::after,
+.door-link:focus-visible .door-torch::before,
+.door-link:focus-visible .door-torch::after {
+  animation-play-state: running;
+}
+/* No cursor to follow on touch screens: sway gently and stay ajar instead */
+@media (hover: none), (pointer: coarse) {
+  .door-link {
+    --door-open: -28deg;
+  }
+  .door {
+    animation: door-sway 5s ease-in-out infinite alternate;
+  }
+  .door-torch::before,
+  .door-torch::after {
+    animation-play-state: running;
+  }
+}
+@keyframes door-sway {
+  from {
+    transform: rotateX(6deg) rotateY(-26deg);
+  }
+  to {
+    transform: rotateX(6deg) rotateY(-6deg);
+  }
+}
+@keyframes torch-flame {
+  from {
+    transform: translateX(-50%) scale(1, 1);
+  }
+  to {
+    transform: translateX(-58%) scale(0.85, 1.2);
+  }
+}
+@keyframes torch-glow {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+/* Below this width the door overlaps the footer's right edge */
+@media (max-width: 74rem) {
+  footer {
+    padding-right: 3.5rem;
+  }
+}
+
 /* --- Vinyl record (hero) --- */
 .vinyl-disc {
   /* Stays a black record in every theme, like a real one */

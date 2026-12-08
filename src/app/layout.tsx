@@ -4,6 +4,7 @@ import { UiProvider } from "@/components/ui-provider";
 import { MusicProvider } from "@/components/music-provider";
 import { MusicFx } from "@/components/music-fx";
 import { NowPlayingPill } from "@/components/now-playing-pill";
+import { DungeonDoor } from "@/components/dungeon-door";
 import { site } from "@/data/site";
 import { OG_ALT, OG_SIZE } from "./og.png/route";
 import "./globals.css";
@@ -85,6 +86,7 @@ export default function RootLayout({
             {children}
             <MusicFx />
             <NowPlayingPill />
+            <DungeonDoor />
           </MusicProvider>
         </UiProvider>
       </body>
