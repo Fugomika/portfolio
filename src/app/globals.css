@@ -423,17 +423,17 @@ footer {
    covers a dark, torch-lit void. dungeon-door.tsx rotates .door toward the
    cursor. The door keeps its own dark colours in every theme. */
 .door-link {
-  --dw: 2.5rem;
-  --dh: 3.75rem;
-  --dd: 0.6rem;
+  --dw: 3.25rem;
+  --dh: 4.875rem;
+  --dd: 0.8rem;
   --arch: calc(var(--dw) / 2);
-  perspective: 420px;
+  perspective: 560px;
 }
 @media (min-width: 640px) {
   .door-link {
-    --dw: 3.5rem;
-    --dh: 5.25rem;
-    --dd: 0.8rem;
+    --dw: 5rem;
+    --dh: 7.5rem;
+    --dd: 1.15rem;
   }
 }
 .door {
@@ -535,8 +535,8 @@ footer {
   position: absolute;
   right: 12%;
   top: 54%;
-  width: 5px;
-  height: 5px;
+  width: calc(var(--dw) * 0.09);
+  height: calc(var(--dw) * 0.09);
   background: #c9a14a;
 }
 .door-link:hover,
@@ -587,9 +587,14 @@ footer {
   }
 }
 /* Below this width the door overlaps the footer's right edge */
-@media (max-width: 74rem) {
+@media (max-width: 77rem) {
   footer {
-    padding-right: 3.5rem;
+    padding-right: 4.5rem;
+  }
+}
+@media (min-width: 640px) and (max-width: 77rem) {
+  footer {
+    padding-right: 6.5rem;
   }
 }
 
